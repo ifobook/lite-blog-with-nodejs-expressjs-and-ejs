@@ -1,0 +1,106 @@
+body {
+
+    background: #f5f7fb;
+    font-family: Segoe UI, sans-serif;
+
+}
+
+.hero {
+
+    padding: 80px 0;
+    background: #fff;
+
+}
+
+.blog-card {
+
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: .3s;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, .05);
+
+}
+
+.blog-card:hover {
+
+    transform: translateY(-8px);
+
+    box-shadow: 0 20px 40px rgba(0, 0, 0, .12);
+
+}
+
+.blog-card img {
+
+    height: 220px;
+    object-fit: cover;
+
+}
+
+.card {
+
+    border: none;
+    border-radius: 15px;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, .05);
+
+}
+
+.sidebar .card {
+
+    margin-bottom: 25px;
+
+}
+
+.btn {
+
+    border-radius: 50px;
+
+}
+
+footer {
+
+    margin-top: 70px;
+
+    padding: 40px;
+
+    background: #212529;
+
+    color: #fff;
+
+}
+
+.navbar-brand {
+
+    font-size: 1.6rem;
+
+}
+
+.nav-link {
+
+    font-weight: 500;
+
+}
+
+.badge {
+
+    padding: 8px 14px;
+
+    border-radius: 30px;
+
+}
+
+.list-group-item {
+
+    border: none;
+    padding-left: 0;
+
+}
+
+input.form-control {
+
+    border-radius: 30px;
+
+    padding: 12px;
+
+}
