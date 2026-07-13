@@ -1,0 +1,138 @@
+<%- include('partials/header') %>
+    <body>
+<%- include('partials/nav') %>
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-10">
+
+            <div class="card shadow border-0 rounded-4">
+
+                <div class="card-header bg-primary text-white py-3">
+                    <h3 class="mb-0">Create New Blog Post</h3>
+                </div>
+
+                <div class="card-body p-4">
+
+                    <form action="createPost" method="post">
+
+                        <!-- Blog Title -->
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">
+                                Blog Title
+                            </label>
+
+                            <input type="text" class="form-control" name="title" placeholder="Enter blog title"
+                                required>
+                        </div>
+
+                        <!-- Slug -->
+                        <div class="mb-4">
+
+                            <label class="form-label fw-semibold">
+                                Slug
+                            </label>
+
+                            <input type="text" class="form-control" name="slug"
+                                placeholder="leave empty to generate automatically">
+
+                        </div>
+
+                        <div class="row">
+
+                            <!-- Category -->
+                            <div class="col-md-6 mb-4">
+
+                                <label class="form-label fw-semibold">
+                                    Category
+                                </label>
+
+                                <select class="form-select" name="category">
+
+                                    <option value="">Select Category</option>
+
+                                    <option>Technology</option>
+
+                                    <option>Programming</option>
+
+                                    <option>Business</option>
+
+                                    <option>Lifestyle</option>
+
+                                    <option>Travel</option>
+
+                                    <option>Health</option>
+
+                                </select>
+
+                            </div>
+
+                            <!-- Author -->
+                            <div class="col-md-6 mb-4">
+
+                                <label class="form-label fw-semibold">
+                                    Author
+                                </label>
+
+                                <input type="text" class="form-control" name="author" placeholder="Author name">
+
+                            </div>
+
+                        </div>
+
+                        
+
+                        <!-- Excerpt -->
+
+                        <div class="mb-4">
+
+                            <label class="form-label fw-semibold">
+
+                                Short Description
+
+                            </label>
+
+                            <textarea class="form-control" rows="3" name="excerpt"
+                                placeholder="Small summary about this article"></textarea>
+
+                        </div>
+
+                        <!-- Content -->
+
+                        <div class="mb-4">
+
+                            <label class="form-label fw-semibold">
+
+                                Blog Content
+                            </label>
+
+                            <textarea id="editor" class="form-control" rows="12" name="content"></textarea>
+
+                        </div>
+
+                        <!-- Tags -->
+
+                        
+
+                        <div class="d-flex justify-content-end gap-3">
+
+                            <input type="submit" value="submit" class="btn btn-primary">
+                            
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<%- include('partials/footer') %>
