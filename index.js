@@ -10,15 +10,16 @@ app.use(bodyParser.urlencoded({ extended: true }));
 let posts = [];
 
 app.get("/", (req, res) => {
-  res.render("index.ejs", { hello: "hello word" });
+  res.render("index.ejs", { posts: posts });
 });
 
-app.post("/create", (req, res) => {
+app.get("/create", (req, res) => {
   res.render("create.ejs");
 });
 
 app.post("/createPost", (req, res) => {
   let post = {
+    id: crypto.randomUUID(),
     title: req.body["title"],
     slug: req.body["slug"],
     category: req.body["category"],
@@ -27,8 +28,15 @@ app.post("/createPost", (req, res) => {
     content: req.body["content"],
   };
   posts.push(post);
-  res.render("index.ejs", { posts: posts });
+  res.redirect("/");
 });
+
+app.post("/delete", (req, res) => {
+  const id = req.body["id"];
+  posts = posts.filter((post) => post.id !== id);
+  res.redirect("/");
+});
+
 
 app.listen(port, () => {
   console.log(`Server running on port ${port}`);
