@@ -31,12 +31,35 @@ app.post("/createPost", (req, res) => {
   res.redirect("/");
 });
 
+
 app.post("/delete", (req, res) => {
   const id = req.body["id"];
   posts = posts.filter((post) => post.id !== id);
   res.redirect("/");
 });
 
+app.get("/edit", (req, res) => {
+  const postId = req.query.id;
+  const postEdit = posts.find((post) => post.id === postId);
+
+  if (!postEdit) {
+    res.status(404).send("Post not found")
+  }
+  res.render("edit.ejs", {post: postEdit})
+});
+
+app.post("/editPost/:id", (req, res)=>{
+  const {content, title} = req.body;
+  const {id} = req.params;
+  const getPost = posts.find(post=>post.id === id);
+  if (!getPost) {
+    res.status(404).send("Post not found")
+  }
+  
+  getPost.content = content;
+  getPost.title = title;
+  res.redirect("/");
+})
 
 app.listen(port, () => {
   console.log(`Server running on port ${port}`);
