@@ -81,6 +81,12 @@
                                                 <div class="container">
                                                     <div class="row">
                                                         <div class="col w-100">
+                                                            <form action="read" method="get">
+                                                                <input type="hidden" name="id" value="<%= post.id %>">
+                                                                <button type="submit" class="btn btn-primary">Read Blog</button>
+                                                            </form>
+                                                        </div>
+                                                        <div class="col w-100">
                                                             <form action="edit" method="get">
                                                                 <input type="hidden" name="id" value="<%= post.id %>">
                                                                 <button type="submit" class="btn btn-outline-primary">Edit Blog</button>
