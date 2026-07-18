@@ -1,0 +1,166 @@
+<%- include('partials/header') %>
+
+    <body>
+
+        <!-- Navigation -->
+
+        <%- include('partials/nav') %>
+
+
+            <!-- Hero -->
+
+            <section class="hero">
+
+                <div class="container">
+
+                    <div class="row align-items-center">
+
+                        <div class="col-lg-7">
+
+                            <h1 class="display-4 fw-bold">
+                                Read Stories That Inspire
+                            </h1>
+
+                            <p class="lead text-muted">
+                                Discover technology, business, lifestyle and personal development articles from experts.
+                            </p>
+                            <form action="create" method="get">
+                                <input type="submit" value="Create Post" class="btn btn-primary btn-lg mt-3">
+
+                            </form>
+
+                        </div>
+
+                        <div class="col-lg-5">
+
+                            <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=900"
+                                class="img-fluid rounded-4 shadow">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Main -->
+
+            <div class="container py-5">
+
+                <div class="row">
+
+                    <!-- Posts -->
+
+                    <div class="col-lg-8">
+
+
+                        <% if (locals.post) { %>
+                            <h1 class="mb-4 fw-bold">
+                                <%= post.title %>
+                            </h1>
+                            <div class="row g-4">
+
+                                <div class="col-md-12">
+
+                                    <div class="card blog-card">
+                                        <div class="card-body">
+
+                                            <span class="badge bg-primary">
+                                                <%= post.category %>
+                                            </span>
+
+
+
+                                            <p class="text-muted">
+                                                <%= post.content %>
+                                            </p>
+
+                                            <div class="container">
+                                                <div class="row">
+                                                    <div class="col">
+
+                                                        <p>Published by: <%= post.author %>
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+                            </div>
+                    </div>
+
+                    <!-- Sidebar -->
+
+                    <div class="col-lg-4">
+
+                        <div class="sidebar">
+
+                            <div class="card mb-4">
+
+                                <div class="card-body">
+
+                                    <h4>
+                                        About
+                                    </h4>
+
+                                    <p class="text-muted">
+                                        <%= post.excerpt %>
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                            <div class="card mb-4">
+
+                                <div class="card-body">
+
+                                    <h4>
+                                        Categories
+                                    </h4>
+
+                                    <ul class="list-group list-group-flush">
+
+                                        <li class="list-group-item">Technology</li>
+                                        <li class="list-group-item">Programming</li>
+                                        <li class="list-group-item">Business</li>
+                                        <li class="list-group-item">Travel</li>
+                                        <li class="list-group-item">Lifestyle</li>
+
+                                    </ul>
+
+                                </div>
+
+                            </div>
+
+                            <div class="card">
+
+                                <div class="card-body">
+
+                                    <h4>
+                                        Newsletter
+                                    </h4>
+
+                                    <input class="form-control mb-3" placeholder="Email Address">
+
+                                    <button class="btn btn-primary w-100" disabled>
+                                        Subscribe
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                    <%}%>
+                </div>
+
+            </div>
+
+            <%- include('partials/footer') %>

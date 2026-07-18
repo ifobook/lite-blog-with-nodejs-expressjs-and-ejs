@@ -13,6 +13,10 @@ app.get("/", (req, res) => {
   res.render("index.ejs", { posts: posts });
 });
 
+app.get("/home", (req, res) => {
+  res.redirect("index.ejs");
+});
+
 app.get("/create", (req, res) => {
   res.render("create.ejs");
 });
@@ -55,10 +59,20 @@ app.post("/editPost/:id", (req, res)=>{
   if (!getPost) {
     res.status(404).send("Post not found")
   }
-  
+
   getPost.content = content;
   getPost.title = title;
   res.redirect("/");
+});
+
+app.get("/read", (req, res)=>{
+  const id = req.query.id;
+  const post = posts.find(post=>post.id === id);
+  if (!post) {
+    res.status(404).send("Post not found");
+  }
+  console.log(post);
+  res.render("read.ejs", {post: post});
 })
 
 app.listen(port, () => {
